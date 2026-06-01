@@ -787,7 +787,7 @@ footer.foot {
           <span class="proof-badge">Proof over promises</span>
         </div>
         <h2>Systems we've shipped and run — not slideware.</h2>
-        <p>Automated document intelligence, voice AI assistants, compliance engines. Watch them work, then read how they were built.</p>
+        <p>Government procurement intelligence, mortgage document pipelines, a tax compliance platform we own and operate, and a private community portal. Each one in production.</p>
       </div>
 
       <div class="cases reveal">
@@ -801,22 +801,23 @@ footer.foot {
                 <circle cx="8.5" cy="8.5" r="1.5"/>
                 <path d="m21 15-5-5L5 21"/>
               </svg>
-              <span>Demo video</span>
+              <span>Case study</span>
             </div>
-            <span class="poster-badge">▶ 2:14 walkthrough</span>
+            <span class="poster-badge">GovTech · RAG</span>
           </div>
           <div class="case-body">
-            <h3>Document Intelligence Engine</h3>
-            <p>Automated extraction, classification, and routing across high-volume unstructured filings. Human review only where confidence drops below threshold.</p>
+            <h3>Public Procurement Intelligence Platform</h3>
+            <p>We rebuilt the search and ranking core of a tender-discovery platform serving thousands of vendors across Indian government procurement. The problem was data: ~44% row inflation from document proliferation and amendment duplicates, 91% null taxonomy fields, and a long tail of marginal records dragging retrieval quality. We shipped a five-stage pre-ingestion cleanup pipeline, a deterministic enrichment pass, and a lightweight LLM enrichment layer — with material gains in NDCG, MRR, and recall against a multi-thousand-example golden set.</p>
             <div class="case-stack">
-              <span>OCR + layout models</span><span class="dot">/</span>
-              <span>graph-grounded RAG</span><span class="dot">/</span>
-              <span>in production</span>
+              <span>embedding retrieval</span><span class="dot">/</span>
+              <span>hybrid scoring</span><span class="dot">/</span>
+              <span>LLM enrichment</span><span class="dot">/</span>
+              <span>custom eval harness</span>
             </div>
           </div>
           <div class="case-actions">
-            <a href="mailto:build@msblabs.io?subject=Document%20Intelligence%20Engine%20demo" class="case-link solid">Watch <span class="arrow">→</span></a>
-            <a href="mailto:build@msblabs.io?subject=Document%20Intelligence%20Engine%20writeup" class="case-link">Read</a>
+            <a href="mailto:build@msblabs.io?subject=Procurement%20platform%20enquiry" class="case-link solid">Enquire <span class="arrow">→</span></a>
+            <a href="mailto:build@msblabs.io?subject=Procurement%20platform%20writeup" class="case-link">Write-up</a>
           </div>
         </article>
 
@@ -829,22 +830,23 @@ footer.foot {
                 <circle cx="8.5" cy="8.5" r="1.5"/>
                 <path d="m21 15-5-5L5 21"/>
               </svg>
-              <span>Demo video</span>
+              <span>Case study</span>
             </div>
-            <span class="poster-badge">▶ live demo</span>
+            <span class="poster-badge">FinServ · Doc AI</span>
           </div>
           <div class="case-body">
-            <h3>Voice AI Assistant</h3>
-            <p>Real-time speech agent with sub-second turn-taking, barge-in handling, and tool calls into back-office systems. Built for noisy, interruption-heavy calls.</p>
+            <h3>Mortgage Document Intelligence Pipeline</h3>
+            <p>We architected the classification and routing layer for a mortgage document processing system handling hundreds of document types across loan packages. Real-world packets arrive scanned, out of order, partially OCR'd, and language-variant for international portfolios. We shipped a hybrid two-pass architecture: a deterministic pipeline resolves high-confidence pages cheaply, and an LLM-based sequence resolver handles the residual where context across adjacent pages matters. Built language-extensible from the ground up.</p>
             <div class="case-stack">
-              <span>streaming ASR/TTS</span><span class="dot">/</span>
-              <span>&lt;700ms turn latency</span><span class="dot">/</span>
-              <span>in production</span>
+              <span>deterministic NLP scoring</span><span class="dot">/</span>
+              <span>LLM sequence resolver</span><span class="dot">/</span>
+              <span>OCR</span><span class="dot">/</span>
+              <span>task-queue orchestration</span>
             </div>
           </div>
           <div class="case-actions">
-            <a href="mailto:build@msblabs.io?subject=Voice%20AI%20Assistant%20demo" class="case-link solid">Watch <span class="arrow">→</span></a>
-            <a href="mailto:build@msblabs.io?subject=Voice%20AI%20Assistant%20writeup" class="case-link">Read</a>
+            <a href="mailto:build@msblabs.io?subject=Mortgage%20pipeline%20enquiry" class="case-link solid">Enquire <span class="arrow">→</span></a>
+            <a href="mailto:build@msblabs.io?subject=Mortgage%20pipeline%20writeup" class="case-link">Write-up</a>
           </div>
         </article>
 
@@ -857,22 +859,51 @@ footer.foot {
                 <circle cx="8.5" cy="8.5" r="1.5"/>
                 <path d="m21 15-5-5L5 21"/>
               </svg>
-              <span>Demo video</span>
+              <span>Live product</span>
             </div>
-            <span class="poster-badge">▶ 3:40 walkthrough</span>
+            <span class="poster-badge">RegTech · Live</span>
           </div>
           <div class="case-body">
-            <h3>Compliance Engine</h3>
-            <p>Continuous obligation tracking against changing regulation. Every flag traces back to its source clause — auditable by design, not after the fact.</p>
+            <h3>AaykarSetu — Indian Tax Compliance</h3>
+            <p>A platform we own and operate, covering the post-filing lifecycle existing tax tools ignore: notices, responses, deadlines, and the operational chaos CAs and assessees face after the return is filed. We built an ITR parsing layer with a model-agnostic LLM provider protocol, a deterministic tax-calculation boundary (LLMs never touch the math), and Pydantic v2 schemas across ITR-2 forms for AY2023 and AY2025. Surfaces regime arbitrage gaps, carry-forward loss visibility, and surcharge cliff trajectories that taxpayers typically miss.</p>
             <div class="case-stack">
-              <span>regulatory KG</span><span class="dot">/</span>
-              <span>clause-level provenance</span><span class="dot">/</span>
-              <span>in production</span>
+              <span>Next.js + FastAPI</span><span class="dot">/</span>
+              <span>deterministic tax engine</span><span class="dot">/</span>
+              <span>Pydantic v2</span><span class="dot">/</span>
+              <span>LLM orchestration</span>
             </div>
           </div>
           <div class="case-actions">
-            <a href="mailto:build@msblabs.io?subject=Compliance%20Engine%20demo" class="case-link solid">Watch <span class="arrow">→</span></a>
-            <a href="mailto:build@msblabs.io?subject=Compliance%20Engine%20writeup" class="case-link">Read</a>
+            <a href="https://taxbridge-zeta.vercel.app" target="_blank" rel="noopener" class="case-link solid">Visit <span class="arrow">→</span></a>
+            <a href="mailto:build@msblabs.io?subject=AaykarSetu%20writeup" class="case-link">Write-up</a>
+          </div>
+        </article>
+
+        <article class="case">
+          <div class="case-idx">/04</div>
+          <div class="case-poster">
+            <div class="poster-placeholder">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <path d="m21 15-5-5L5 21"/>
+              </svg>
+              <span>Case study</span>
+            </div>
+            <span class="poster-badge">Community Portal</span>
+          </div>
+          <div class="case-body">
+            <h3>Aaruvela — Private Community Portal</h3>
+            <p>A private portal for a closed-group membership organization: directory, communications, and a matrimony module. The engineering challenge was less about scale and more about trust — authentication boundaries, PII handling in a matrimony context, and the security/UX tradeoffs of an ad-supported model.</p>
+            <div class="case-stack">
+              <span>React + FastAPI</span><span class="dot">/</span>
+              <span>Supabase</span><span class="dot">/</span>
+              <span>PII-aware auth design</span>
+            </div>
+          </div>
+          <div class="case-actions">
+            <a href="mailto:build@msblabs.io?subject=Aaruvela%20enquiry" class="case-link solid">Enquire <span class="arrow">→</span></a>
+            <a href="mailto:build@msblabs.io?subject=Aaruvela%20writeup" class="case-link">Write-up</a>
           </div>
         </article>
 
