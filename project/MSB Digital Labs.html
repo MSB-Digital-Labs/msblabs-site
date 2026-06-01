@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<script>document.documentElement.classList.remove('no-js');</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MSB Digital Labs &amp; Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<script src="image-slot.js"></script>
+<style>
+@font-face {
+  font-family: 'Manrope';
+  src: url('fonts/Manrope-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-sans: 'Manrope', system-ui, Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Mono', 'Courier New', monospace;
+
+  --bg-base:      #0F1112;
+  --bg-surface-1: #16191A;
+  --bg-surface-2: #1D2122;
+  --bg-surface-3: #2A2D2E;
+
+  --border-subtle:  #1F2425;
+  --border-default: #262B2C;
+  --border-strong:  #353C3E;
+
+  --brand:        #1CC8A0;
+  --brand-bright: #34E2BC;
+  --brand-dim:    rgba(28,200,160,0.10);
+  --brand-line:   rgba(28,200,160,0.30);
+
+  --text-primary:   #F9FAFB;
+  --text-secondary: #C7CDD1;
+  --text-tertiary:  #8B9296;
+  --text-muted:     #5E6569;
+
+  --maxw: 1180px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-base);
+  color: var(--text-secondary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* Fine engineering grid, very faint */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.022) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.022) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 120% 80% at 50% 0%, #000 35%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 120% 80% at 50% 0%, #000 35%, transparent 78%);
+}
+
+::selection { background: var(--brand); color: var(--bg-base); }
+
+a { color: inherit; text-decoration: none; }
+
+.wrap {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 32px;
+  position: relative;
+  z-index: 1;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-feature-settings: "calt" 0;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: var(--brand-line);
+}
+
+/* ───────────── NAV ───────────── */
+header.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid transparent;
+  transition: background .25s ease, border-color .25s ease, backdrop-filter .25s ease;
+}
+header.nav.scrolled {
+  background: rgba(15,17,18,0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  position: relative;
+  flex: none;
+}
+.brand-mark svg { display: block; }
+.brand-text { display: flex; flex-direction: column; line-height: 1; }
+.brand-name {
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.nav-links a {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  color: var(--text-tertiary);
+  padding: 8px 14px;
+  border-radius: 7px;
+  transition: color .15s ease, background .15s ease;
+}
+.nav-links a:hover { color: var(--text-primary); background: var(--bg-surface-2); }
+.nav-cta {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+}
+.nav-cta:hover { border-color: var(--brand-line); background: var(--brand-dim) !important; color: var(--brand-bright) !important; }
+.status-dot {
+  display: inline-block;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--brand);
+  margin-right: 7px;
+  box-shadow: 0 0 0 0 rgba(28,200,160,0.5);
+  animation: pulse 2.4s infinite;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(28,200,160,0.45); }
+  70% { box-shadow: 0 0 0 7px rgba(28,200,160,0); }
+  100% { box-shadow: 0 0 0 0 rgba(28,200,160,0); }
+}
+
+/* ───────────── HERO ───────────── */
+.hero {
+  padding: 92px 0 84px;
+  position: relative;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 64px;
+  align-items: center;
+}
+.hero h1 {
+  font-size: clamp(40px, 5.6vw, 72px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: var(--text-primary);
+  margin: 22px 0 0;
+  text-wrap: balance;
+}
+.hero h1 .accent { color: var(--brand); }
+.hero .sub {
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.55;
+  color: var(--text-tertiary);
+  max-width: 30em;
+  margin: 26px 0 0;
+  text-wrap: pretty;
+}
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 38px;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  padding: 13px 22px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all .18s ease;
+  border: 1px solid transparent;
+}
+.btn-primary {
+  background: var(--brand);
+  color: var(--bg-base);
+  font-weight: 600;
+}
+.btn-primary:hover { background: var(--brand-bright); transform: translateY(-1px); box-shadow: 0 8px 30px rgba(28,200,160,0.22); }
+.btn-ghost {
+  color: var(--text-secondary);
+  border-color: var(--border-strong);
+}
+.btn-ghost:hover { border-color: var(--text-tertiary); color: var(--text-primary); }
+.btn .arrow { transition: transform .18s ease; }
+.btn:hover .arrow { transform: translateX(3px); }
+
+/* Telemetry panel */
+.telemetry {
+  background: linear-gradient(180deg, var(--bg-surface-1), var(--bg-base));
+  border: 1px solid var(--border-default);
+  border-radius: 14px;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+}
+.telemetry-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-surface-2);
+}
+.telemetry-head .t-name {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+.telemetry-head .t-live {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--brand);
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+}
+.telemetry-body { padding: 6px 18px 10px; }
+.t-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.t-row:last-child { border-bottom: none; }
+.t-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.02em;
+}
+.t-value {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.t-value .unit { font-size: 11px; color: var(--text-muted); margin-left: 3px; }
+.t-spark {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 22px;
+  margin-left: 16px;
+}
+.t-spark span {
+  width: 3px;
+  background: var(--brand-line);
+  border-radius: 1px;
+  transition: height .4s ease;
+}
+.t-foot {
+  padding: 11px 18px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-surface-2);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ───────────── SECTION SHELL ───────────── */
+section.block { padding: 96px 0; position: relative; }
+.block-head { max-width: 640px; margin-bottom: 56px; }
+.block-head h2 {
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  margin: 18px 0 0;
+  text-wrap: balance;
+}
+.block-head p {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text-tertiary);
+  margin: 16px 0 0;
+  max-width: 46em;
+  text-wrap: pretty;
+}
+.rule { height: 1px; background: var(--border-subtle); border: none; margin: 0; }
+
+/* ───────────── CAPABILITIES ───────────── */
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.pillar {
+  background: var(--bg-base);
+  padding: 34px 30px 36px;
+  position: relative;
+  transition: background .25s ease;
+}
+.pillar:hover { background: var(--bg-surface-1); }
+.pillar-idx {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--brand);
+  letter-spacing: 0.1em;
+}
+.pillar-icon {
+  margin: 22px 0 20px;
+  color: var(--text-secondary);
+}
+.pillar h3 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  margin: 0 0 14px;
+}
+.pillar p {
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: var(--text-tertiary);
+  margin: 0 0 22px;
+  text-wrap: pretty;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: auto;
+}
+.tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--text-tertiary);
+  border: 1px solid var(--border-default);
+  border-radius: 999px;
+  padding: 4px 11px;
+  background: var(--bg-surface-1);
+}
+.pillar:hover .tag { border-color: var(--border-strong); }
+
+/* ───────────── SANDBOX ───────────── */
+.sandbox-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 56px;
+  flex-wrap: wrap;
+}
+.proof-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--brand);
+  border: 1px solid var(--brand-line);
+  background: var(--brand-dim);
+  border-radius: 999px;
+  padding: 5px 13px;
+  text-transform: uppercase;
+}
+.cases { display: flex; flex-direction: column; }
+.case {
+  display: grid;
+  grid-template-columns: 56px 320px 1fr auto;
+  gap: 36px;
+  align-items: center;
+  padding: 30px 4px;
+  border-top: 1px solid var(--border-subtle);
+  transition: background .2s ease;
+  position: relative;
+}
+.case:last-child { border-bottom: 1px solid var(--border-subtle); }
+.case:hover { background: linear-gradient(90deg, var(--bg-surface-1), transparent 70%); }
+.case-idx {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  align-self: start;
+  padding-top: 6px;
+}
+.case-poster {
+  width: 320px;
+  height: 180px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  position: relative;
+}
+.case-poster image-slot { width: 100%; height: 100%; display: block; }
+.poster-badge {
+  position: absolute;
+  bottom: 10px; left: 10px;
+  z-index: 3;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  background: rgba(15,17,18,0.78);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 4px 8px;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.case-body { min-width: 0; }
+.case-body h3 {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  margin: 0 0 9px;
+}
+.case-body p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text-tertiary);
+  margin: 0 0 14px;
+  max-width: 38em;
+  text-wrap: pretty;
+}
+.case-stack {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.case-stack .dot { color: var(--border-strong); }
+.case-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+}
+.case-link {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  transition: all .16s ease;
+  white-space: nowrap;
+}
+.case-link:hover { border-color: var(--brand-line); color: var(--brand-bright); background: var(--brand-dim); }
+.case-link.solid { border-color: var(--border-strong); color: var(--text-primary); }
+.case-link .arrow { transition: transform .16s ease; }
+.case-link:hover .arrow { transform: translateX(2px); }
+
+/* ───────────── CONTACT ───────────── */
+.contact {
+  padding: 120px 0 110px;
+  border-top: 1px solid var(--border-subtle);
+  position: relative;
+}
+.contact-inner { max-width: 760px; }
+.contact h2 {
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--text-primary);
+  margin: 22px 0 0;
+  text-wrap: balance;
+}
+.contact p {
+  font-size: clamp(17px, 1.6vw, 20px);
+  line-height: 1.5;
+  color: var(--text-tertiary);
+  margin: 24px 0 0;
+  max-width: 32em;
+}
+.contact-actions { display: flex; align-items: center; gap: 22px; margin-top: 42px; flex-wrap: wrap; }
+.contact-mail {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  color: var(--text-tertiary);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.contact-mail a { color: var(--text-secondary); border-bottom: 1px solid var(--border-strong); padding-bottom: 2px; transition: color .15s, border-color .15s; }
+.contact-mail a:hover { color: var(--brand-bright); border-color: var(--brand-line); }
+
+/* ───────────── FOOTER ───────────── */
+footer.foot {
+  border-top: 1px solid var(--border-subtle);
+  padding: 34px 0;
+}
+.foot-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.foot-left { display: flex; align-items: center; gap: 14px; }
+.foot-name { font-weight: 700; font-size: 14px; color: var(--text-secondary); letter-spacing: -0.01em; }
+.foot-mono { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); letter-spacing: 0.04em; }
+
+/* ───────────── REVEAL ───────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);
+}
+.reveal.in { opacity: 1; transform: none; }
+.no-js .reveal { opacity: 1; transform: none; }
+
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 44px; }
+  .telemetry { max-width: 460px; }
+  .pillars { grid-template-columns: 1fr; }
+  .case { grid-template-columns: 1fr; gap: 18px; }
+  .case-idx { display: none; }
+  .case-poster, .case-body p { width: 100%; max-width: 100%; }
+  .case-actions { flex-direction: row; align-items: center; }
+  .nav-links a:not(.nav-cta) { display: none; }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 0 20px; }
+  .hero { padding: 60px 0 64px; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="MSB Digital Labs and Consulting">
+      <span class="brand-mark">
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0.5" y="0.5" width="29" height="29" rx="7" stroke="#353C3E"/>
+          <path d="M7 21V9L12 16L15 11.5L18 16L23 9V21" stroke="#1CC8A0" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="15" cy="22.5" r="1.2" fill="#1CC8A0"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">MSB</span>
+        <span class="brand-sub">Digital Labs</span>
+      </span>
+    </a>
+    <nav class="nav-links">
+      <a href="#capabilities">Capabilities</a>
+      <a href="#sandbox">Sandbox</a>
+      <a href="#contact" class="nav-cta">Start a conversation</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy reveal">
+        <span class="eyebrow">Digital Labs &amp; Consulting</span>
+        <h1>We build the AI systems that <span class="accent">survive production</span> — long after the demo is over.</h1>
+        <p class="sub">Multi-agent orchestration, enterprise knowledge graphs, and low-latency inference, architected to run under real load.</p>
+        <div class="hero-actions">
+          <a href="#sandbox" class="btn btn-primary">See what we've shipped <span class="arrow">→</span></a>
+          <a href="#capabilities" class="btn btn-ghost">What we do</a>
+        </div>
+      </div>
+
+      <div class="telemetry reveal" aria-hidden="true">
+        <div class="telemetry-head">
+          <span class="t-name">Inference Gateway</span>
+          <span class="t-live"><span class="status-dot"></span>Live</span>
+        </div>
+        <div class="telemetry-body">
+          <div class="t-row">
+            <span class="t-label">p50 latency</span>
+            <span class="t-value"><span id="m-p50">41</span><span class="unit">ms</span></span>
+          </div>
+          <div class="t-row">
+            <span class="t-label">p99 latency</span>
+            <span class="t-value"><span id="m-p99">118</span><span class="unit">ms</span></span>
+          </div>
+          <div class="t-row">
+            <span class="t-label">throughput</span>
+            <span class="t-value"><span id="m-tps">2,940</span><span class="unit">tok/s</span></span>
+          </div>
+          <div class="t-row">
+            <span class="t-label">active agents</span>
+            <div class="t-spark" id="spark"></div>
+          </div>
+        </div>
+        <div class="t-foot">
+          <span>region: ap-south-1</span>
+          <span>uptime 99.98%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section class="block" id="capabilities">
+    <div class="wrap">
+      <div class="block-head reveal">
+        <span class="eyebrow">Core Capabilities</span>
+        <h2>Three disciplines. One standard: it has to hold up in production.</h2>
+        <p>We don't sell pilots. Each engagement is built to run on a critical path, under real load, with the operational scaffolding to keep it there.</p>
+      </div>
+
+      <div class="pillars reveal">
+        <article class="pillar">
+          <div class="pillar-idx">01</div>
+          <div class="pillar-icon">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="M12 7.4v4.2M10.4 13.4 6.6 16M13.6 13.4 17.4 16M7.4 18h9.2"/><circle cx="12" cy="12.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+          </div>
+          <h3>Agentic AI &amp; Orchestration</h3>
+          <p>Multi-agent systems with the operational scaffolding most never get: versioned MLOps pipelines, end-to-end observability, and inference APIs that answer in milliseconds. Agents you can put on a critical path.</p>
+          <div class="tags">
+            <span class="tag">MLOps pipelines</span>
+            <span class="tag">Observability</span>
+            <span class="tag">Low-latency APIs</span>
+          </div>
+        </article>
+
+        <article class="pillar">
+          <div class="pillar-idx">02</div>
+          <div class="pillar-icon">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="17" r="2"/><circle cx="12" cy="12" r="2.2"/><path d="M7.6 7.2 10.4 10.6M16.4 8.2 13.6 10.8M9 16.4l2-2.6M15.4 15.6 13.4 13.4"/></svg>
+          </div>
+          <h3>Knowledge Graphs &amp; Data Intelligence</h3>
+          <p>Structured ingestion that turns scattered documents and databases into a graph you can query. Entities resolved, relationships explicit, provenance intact — so retrieval is grounded in fact, not approximation.</p>
+          <div class="tags">
+            <span class="tag">Ingestion pipelines</span>
+            <span class="tag">Entity resolution</span>
+            <span class="tag">Grounded retrieval</span>
+          </div>
+        </article>
+
+        <article class="pillar">
+          <div class="pillar-idx">03</div>
+          <div class="pillar-icon">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1.2"/><rect x="3" y="15" width="18" height="5" rx="1.2"/><path d="M7 9v6M17 9v6M6.5 6.5h.01M6.5 17.5h.01"/></svg>
+          </div>
+          <h3>Systems Architecture</h3>
+          <p>Cost-optimized LLM routing and high-throughput serving engines. We pick the smallest model that clears the bar, route accordingly, and engineer the runtime so unit economics hold as volume grows.</p>
+          <div class="tags">
+            <span class="tag">LLM routing</span>
+            <span class="tag">High-throughput</span>
+            <span class="tag">Cost control</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SANDBOX -->
+  <section class="block" id="sandbox" style="padding-top: 40px;">
+    <div class="wrap">
+      <div class="block-head reveal" style="max-width: 720px;">
+        <div class="sandbox-meta">
+          <span class="eyebrow">The Sandbox</span>
+          <span class="proof-badge">Proof over promises</span>
+        </div>
+        <h2>Systems we've shipped and run — not slideware.</h2>
+        <p>Automated document intelligence, voice AI assistants, compliance engines. Watch them work, then read how they were built.</p>
+      </div>
+
+      <div class="cases reveal">
+
+        <article class="case">
+          <div class="case-idx">/01</div>
+          <div class="case-poster">
+            <image-slot id="case-doc" shape="rounded" radius="10" placeholder="Drop demo video poster / screenshot"></image-slot>
+            <span class="poster-badge">▶ 2:14 walkthrough</span>
+          </div>
+          <div class="case-body">
+            <h3>Document Intelligence Engine</h3>
+            <p>Automated extraction, classification, and routing across high-volume unstructured filings. Human review only where confidence drops below threshold.</p>
+            <div class="case-stack">
+              <span>OCR + layout models</span><span class="dot">/</span>
+              <span>graph-grounded RAG</span><span class="dot">/</span>
+              <span>in production</span>
+            </div>
+          </div>
+          <div class="case-actions">
+            <a href="#" class="case-link solid">Watch <span class="arrow">→</span></a>
+            <a href="#" class="case-link">Read</a>
+          </div>
+        </article>
+
+        <article class="case">
+          <div class="case-idx">/02</div>
+          <div class="case-poster">
+            <image-slot id="case-voice" shape="rounded" radius="10" placeholder="Drop demo video poster / screenshot"></image-slot>
+            <span class="poster-badge">▶ live demo</span>
+          </div>
+          <div class="case-body">
+            <h3>Voice AI Assistant</h3>
+            <p>Real-time speech agent with sub-second turn-taking, barge-in handling, and tool calls into back-office systems. Built for noisy, interruption-heavy calls.</p>
+            <div class="case-stack">
+              <span>streaming ASR/TTS</span><span class="dot">/</span>
+              <span>&lt;700ms turn latency</span><span class="dot">/</span>
+              <span>in production</span>
+            </div>
+          </div>
+          <div class="case-actions">
+            <a href="#" class="case-link solid">Watch <span class="arrow">→</span></a>
+            <a href="#" class="case-link">Read</a>
+          </div>
+        </article>
+
+        <article class="case">
+          <div class="case-idx">/03</div>
+          <div class="case-poster">
+            <image-slot id="case-compliance" shape="rounded" radius="10" placeholder="Drop demo video poster / screenshot"></image-slot>
+            <span class="poster-badge">▶ 3:40 walkthrough</span>
+          </div>
+          <div class="case-body">
+            <h3>Compliance Engine</h3>
+            <p>Continuous obligation tracking against changing regulation. Every flag traces back to its source clause — auditable by design, not after the fact.</p>
+            <div class="case-stack">
+              <span>regulatory KG</span><span class="dot">/</span>
+              <span>clause-level provenance</span><span class="dot">/</span>
+              <span>in production</span>
+            </div>
+          </div>
+          <div class="case-actions">
+            <a href="#" class="case-link solid">Watch <span class="arrow">→</span></a>
+            <a href="#" class="case-link">Read</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap contact-inner reveal">
+      <span class="eyebrow">Engagement</span>
+      <h2>Have a hard problem?</h2>
+      <p>We take a small number of engagements at a time. Tell us what's breaking.</p>
+      <div class="contact-actions">
+        <a href="mailto:build@msblabs.io?subject=Engagement%20enquiry" class="btn btn-primary">Start a conversation <span class="arrow">→</span></a>
+        <span class="contact-mail">or write to <a href="mailto:build@msblabs.io">build@msblabs.io</a></span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="foot-left">
+      <span class="foot-name">MSB Digital Labs &amp; Consulting</span>
+    </div>
+    <span class="foot-mono">Low-latency AI systems · Knowledge graphs · Agentic orchestration</span>
+    <span class="foot-mono">© 2026</span>
+  </div>
+</footer>
+
+<script>
+// Nav background on scroll
+const nav = document.getElementById('nav');
+const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 12);
+onScroll();
+window.addEventListener('scroll', onScroll, { passive: true });
+
+// Scroll reveal — observer with a guaranteed fallback so content never stays hidden
+const revealEls = document.querySelectorAll('.reveal');
+function showAll() { revealEls.forEach(el => el.classList.add('in')); }
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+  revealEls.forEach(el => io.observe(el));
+  // Reveal anything already in / above the viewport immediately
+  requestAnimationFrame(() => {
+    revealEls.forEach(el => { if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('in'); });
+  });
+  // Hard fallback: if the observer hasn't fired for any reason, show everything
+  window.addEventListener('load', () => setTimeout(showAll, 250));
+} else {
+  showAll();
+}
+
+// Live telemetry — subtle, plausible fluctuation
+(function () {
+  const p50 = document.getElementById('m-p50');
+  const p99 = document.getElementById('m-p99');
+  const tps = document.getElementById('m-tps');
+  const spark = document.getElementById('spark');
+  const fmt = n => n.toLocaleString('en-US');
+  // build spark bars
+  const bars = [];
+  for (let i = 0; i < 14; i++) {
+    const s = document.createElement('span');
+    s.style.height = (6 + Math.random() * 16) + 'px';
+    spark.appendChild(s);
+    bars.push(s);
+  }
+  function tick() {
+    p50.textContent = 38 + Math.floor(Math.random() * 8);
+    p99.textContent = 108 + Math.floor(Math.random() * 22);
+    tps.textContent = fmt(2780 + Math.floor(Math.random() * 360));
+    bars.forEach(b => { b.style.height = (6 + Math.random() * 16) + 'px'; });
+  }
+  setInterval(tick, 2200);
+}());
+</script>
+
+<template id="__bundler_thumbnail">
+  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <rect width="100" height="100" fill="#0F1112"/>
+    <path d="M30 70V30L50 56L60 41L70 56L70 30" fill="none" stroke="#1CC8A0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  </svg>
+</template>
+
+</body>
+</html>
